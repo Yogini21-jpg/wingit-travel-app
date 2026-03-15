@@ -1,0 +1,393 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+  --pink-grad: linear-gradient(135deg, #ff007a 0%, #ff4d97 100%);
+  --glass: rgba(255,255,255,0.85);
+  --shadow: 0 10px 30px rgba(0,0,0,0.08);
+  --bubble-shadow: 0 15px 35px rgba(255,0,122,0.25);
+}
+
+*{
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  margin:0;
+  background:#eef3ff;
+}
+
+/* MAIN CONTAINER */
+
+.app-container{
+  max-width:420px;
+  margin:auto;
+  min-height:100vh;
+  padding:25px;
+  position:relative;
+}
+
+/* HEADER */
+
+h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+/* INPUT */
+
+.bubble-input{
+  width:100%;
+  padding:14px;
+  border-radius:20px;
+  border:none;
+  margin:10px 0;
+  box-shadow:var(--shadow);
+  font-size:14px;
+}
+
+/* BUTTON */
+
+.wingit-now-btn-bubble{
+  width:100%;
+  padding:16px;
+  border-radius:25px;
+  border:none;
+  background:var(--pink-grad);
+  color:white;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:15px;
+  box-shadow:var(--bubble-shadow);
+  transition:0.3s;
+}
+
+.wingit-now-btn-bubble:hover{
+  transform:translateY(-2px);
+}
+
+/* TRAVEL TYPE BUTTONS */
+
+.travel-buttons{
+  display:flex;
+  gap:10px;
+  margin:15px 0;
+}
+
+.t-btn-bubble{
+  flex:1;
+  padding:12px;
+  border-radius:20px;
+  border:2px solid #eee;
+  background:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.t-btn-bubble:hover{
+  background:#fff0f6;
+}
+
+.t-btn-bubble.active{
+  background:var(--pink-grad);
+  color:white;
+  border:none;
+}
+
+/* GLASS CARDS */
+
+.bubble-glass{
+  background:white;
+  border-radius:30px;
+  padding:22px;
+  margin-top:25px;
+  box-shadow:var(--shadow);
+}
+
+/* SUMMARY CARD */
+
+.summary-bubble-card{
+  background:white;
+  border-radius:30px;
+  padding:25px;
+  margin-top:20px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+
+/* LIST STYLE */
+
+ul{
+  padding-left:18px;
+}
+
+li{
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+/* DESTINATION IMAGE */
+
+img{
+  width:100%;
+  border-radius:20px;
+  box-shadow:var(--shadow);
+}
+
+/* GUIDE BUBBLE */
+
+.guide-bubble{
+  background:white;
+  padding:14px;
+  border-radius:20px;
+  margin:10px 0;
+  border-left:6px solid #ff007a;
+  box-shadow:var(--shadow);
+}
+
+/* SEARCH BUBBLE */
+
+.search-bubble{
+  background:white;
+  padding:12px;
+  border-radius:18px;
+  margin-bottom:8px;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+}
+
+.search-bubble:hover{
+  background:#fff0f6;
+}
+
+/* ANIMATION */
+
+.fade-in{
+  animation:fade 0.5s ease;
+}
+
+@keyframes fade{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* BACKGROUND BUBBLES */
+
+.bubble{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(40px);
+  opacity:0.4;
+}
+
+.b1{
+  width:250px;
+  height:250px;
+  background:#ff007a;
+  top:-80px;
+  left:-60px;
+}
+
+.b2{
+  width:200px;
+  height:200px;
+  background:#6c5ce7;
+  bottom:0;
+  right:-80px;
+}
+
+/* FLOATING AIRPLANES */
+
+.airplane{
+  position:absolute;
+  font-size:26px;
+  animation:fly 14s linear infinite;
+  opacity:0.6;
+}
+
+.airplane.a1{
+  top:20%;
+  left:-40px;
+}
+
+.airplane.a2{
+  top:60%;
+  left:-60px;
+  animation-delay:6s;
+}
+
+@keyframes fly{
+  0%{
+    transform:translateX(0);
+  }
+  100%{
+    transform:translateX(120vw);
+  }
+}
+
+/* CHAT BUTTON */
+
+.chat-button{
+position:fixed;
+bottom:25px;
+right:25px;
+width:60px;
+height:60px;
+border-radius:50%;
+border:none;
+font-size:24px;
+background:#ff007a;
+color:white;
+cursor:pointer;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* CHAT WINDOW */
+
+.chat-window{
+position:fixed;
+bottom:100px;
+right:20px;
+width:320px;
+height:420px;
+background:white;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+display:flex;
+flex-direction:column;
+overflow:hidden;
+}
+
+/* HEADER */
+
+.chat-header{
+background:#ff007a;
+color:white;
+padding:12px;
+font-weight:bold;
+text-align:center;
+}
+
+/* BODY */
+
+.chat-body{
+flex:1;
+padding:10px;
+overflow-y:auto;
+}
+
+/* USER MESSAGE */
+
+.user-msg{
+background:#ff007a;
+color:white;
+padding:8px 12px;
+border-radius:15px;
+margin:5px 0;
+align-self:flex-end;
+max-width:80%;
+}
+
+/* BOT MESSAGE */
+
+.bot-msg{
+background:#f2f2f2;
+padding:8px 12px;
+border-radius:15px;
+margin:5px 0;
+max-width:80%;
+}
+
+/* INPUT AREA */
+
+.chat-input{
+display:flex;
+border-top:1px solid #eee;
+}
+
+.chat-input input{
+flex:1;
+padding:10px;
+border:none;
+outline:none;
+}
+
+.chat-input button{
+background:#ff007a;
+color:white;
+border:none;
+padding:10px 15px;
+cursor:pointer;
+}
+
+.destination-img{
+width:80%;
+max-width:900px;
+border-radius:20px;
+margin:20px auto;
+display:block;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.destination-desc{
+font-size:18px;
+margin-bottom:20px;
+}
+
+.map-frame{
+width:80%;
+height:400px;
+border:none;
+border-radius:15px;
+margin:20px 0;
+}
+
+.info-list{
+text-align:left;
+display:inline-block;
+margin-bottom:20px;
+}
+
+.budget{
+font-size:22px;
+font-weight:bold;
+color:#ff007a;
+}
+
+.destination-buttons{
+display:flex;
+gap:20px;
+justify-content:center;
+margin-top:20px;
+}
+
+.plan-card{
+background:white;
+padding:20px;
+margin:15px auto;
+width:70%;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.packing-box{
+background:#fff;
+padding:20px;
+margin-top:30px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.packing-box label{
+display:block;
+margin:8px 0;
+font-size:16px;
+}
